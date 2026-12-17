@@ -6,7 +6,7 @@
 
 从混杂代卖词的拍卖标题中自动还原真卡身份，结合海内外真实成交中位数与 AI 看图核卡，在截标前把真漏送到你手机上。
 
-**[进入捡漏雷达 · radar.dzcardlab.art](https://radar.dzcardlab.art)** ｜ **[打开预评实验室 · dzcardlab.art](https://dzcardlab.art)**
+**[进入捡漏雷达 · radar.dzcardlab.art](https://radar.dzcardlab.art)** ｜ **[打开预评实验室 · dzcardlab.art/#/grading](https://dzcardlab.art/#/grading)**
 
 `实时监控` · `脏标题清洗还原` · `海内外成交对照` · `截标前分段推送` · `居中度预评`
 
@@ -42,7 +42,7 @@
 
 ![Bark 系统弹窗与机器人推送卡片](docs/images/03-push-alert.jpg)
 
-### 04 · 预评实验室 — `dzcardlab.art`
+### 04 · 预评实验室 — `dzcardlab.art/#/grading`（[D.Z CARD LAB 北美直通站](https://dzcardlab.art)）
 
 四角透视矫正 + 居中度精确测量（PSA / BGS 档位评估），并可按需调用 AI 看图核卡，送评前先心里有数。
 

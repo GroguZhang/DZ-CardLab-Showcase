@@ -2,7 +2,7 @@
 
 **Turn noisy auction titles full of consignment keywords back into the true card identity, pair domestic and overseas comparable medians, add AI visual inspection, and get genuine deals pushed to your phone before the auction closes.**
 
-[Deal Radar · radar.dzcardlab.art](https://radar.dzcardlab.art)　｜　[Centering Lab · dzcardlab.art](https://dzcardlab.art)　｜　[中文 README](README.md)　｜　[User Guide (中文)](docs/GUIDE.md)
+[Deal Radar · radar.dzcardlab.art](https://radar.dzcardlab.art)　｜　[Centering Lab · dzcardlab.art/#/grading](https://dzcardlab.art/#/grading)　｜　[中文 README](README.md)　｜　[User Guide (中文)](docs/GUIDE.md)
 
 > This repository is a public product showcase only. It contains no application source code or market data.
 
@@ -36,7 +36,7 @@ De-duplicated reminders at **3h / 1h / 15m** before closing, delivered to your p
 
 ![Bark / WeCom / Feishu push notifications](docs/images/03-push-alert.jpg)
 
-### 04 · Centering Lab — `dzcardlab.art`
+### 04 · Centering Lab — `dzcardlab.art/#/grading`
 
 Four-corner perspective correction, precise centering measurement with PSA / BGS grade-band estimates, and optional AI visual card inspection — know where your card stands before submitting it.
 
