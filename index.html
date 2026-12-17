@@ -194,11 +194,12 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
 .ticks li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.085);background:rgba(255,255,255,.025);font-size:13px;color:var(--text-2);line-height:1.5}
 .ticks li::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .shot{margin:0}
-.shot-frame{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid rgba(212,175,55,.24);background:linear-gradient(150deg,#111925,#0a0e15 70%);box-shadow:0 34px 74px -34px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.shot-frame{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(212,175,55,.24);background:linear-gradient(150deg,#111925,#0a0e15 70%);box-shadow:0 34px 74px -34px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
 .shot-frame::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
-.shot img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.shot img{position:relative;z-index:1;width:100%;height:auto;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .shot:hover img{transform:scale(1.015)}
 .shot.is-missing img{display:none}
+.shot.is-missing .shot-frame{min-height:300px}
 .shot-fallback{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:radial-gradient(360px 200px at 50% 22%,rgba(212,175,55,.13),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 14px),linear-gradient(160deg,#121925,#090d14)}
 .shot.is-missing .shot-fallback{display:flex}
 .shot-fallback svg{margin-bottom:2px;color:var(--gold);opacity:.92}
@@ -219,8 +220,15 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
 .plan h3{margin:12px 0 6px;font-size:24px;line-height:1.3;letter-spacing:.01em;font-weight:750}
 .plan-desc{margin-bottom:22px;color:var(--muted);font-size:13.5px;line-height:1.6;min-height:22px}
 .plan-price{margin-bottom:22px;padding:18px 0 20px;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
-.price-ph{display:inline-block;padding:4px 10px;border-radius:8px;border:1px dashed rgba(212,175,55,.38);background:rgba(212,175,55,.08);font:700 19px/1.3 var(--mono);letter-spacing:.01em;color:var(--gold-hi);word-break:break-all}
-.price-note{display:block;margin-top:9px;font-size:12px;letter-spacing:.04em;color:var(--dim)}
+.price-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 5px;color:var(--gold-hi);font-family:var(--mono);font-weight:700;line-height:1.12}
+.price-currency{font-size:22px;letter-spacing:.01em}
+.price-amount{font-size:clamp(38px,3.6vw,46px);letter-spacing:-.045em}
+.price-unit{font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--text-2)}
+.price-kicker{display:inline-flex;align-items:center;margin-bottom:9px;padding:4px 10px;border-radius:999px;border:1px solid rgba(212,175,55,.38);background:rgba(212,175,55,.1);font-size:12px;font-weight:650;letter-spacing:.08em;line-height:1.5;color:var(--gold-hi)}
+.price-compare{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
+.price-compare s{color:var(--muted);text-decoration-color:rgba(212,175,55,.78);text-decoration-thickness:1.5px}
+.price-alt{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.price-alt strong{font-family:var(--mono);font-size:1.06em;font-weight:700;color:var(--gold-hi)}
 .plan-list{flex:1;display:grid;align-content:start;gap:12px;list-style:none;margin-bottom:28px}
 .plan-list li{position:relative;padding-left:27px;font-size:15px;line-height:1.6;color:var(--text-2)}
 .plan-list li::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;border-radius:50%;background:rgba(212,175,55,.13);border:1px solid rgba(212,175,55,.4)}
@@ -228,7 +236,6 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
 .plan-list b{color:var(--text);font-weight:700}
 .plan-btn{width:100%}
 .plans-note{margin-top:28px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.8}
-.plans-note .ph-inline{color:var(--gold-hi)}
 
 /* ---------- 3 步上手 ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none}
@@ -274,17 +281,14 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
 .contact-card{padding:26px 26px 22px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:rgba(5,8,13,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .contact-title{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:15px;font-weight:700;color:var(--gold-hi)}
 .contact-title svg{flex:0 0 auto}
-.contact-list{list-style:none;display:grid}
-.contact-list li{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px dashed rgba(255,255,255,.08)}
-.contact-list li:last-child{border-bottom:0}
-.contact-label{flex:0 0 68px;font-size:13px;color:var(--muted)}
-.contact-val{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
-.ph{display:inline-block;padding:2px 8px;border-radius:6px;border:1px dashed rgba(212,175,55,.38);background:rgba(212,175,55,.08);font:600 12.5px/1.5 var(--mono);letter-spacing:.01em;color:var(--gold-hi);word-break:break-all}
-.ph-link{display:inline-block;font:600 12.5px/1.5 var(--mono);color:var(--gold-hi);text-decoration:underline;text-decoration-color:rgba(212,175,55,.45);text-underline-offset:3px;word-break:break-all;transition:color .2s ease}
-.ph-link:hover{color:#fff3c9}
-.copy-btn{flex:0 0 auto;padding:6px 12px;border-radius:8px;border:1px solid rgba(212,175,55,.34);background:rgba(212,175,55,.07);font-family:inherit;font-size:12px;font-weight:600;color:var(--gold-hi);cursor:pointer;transition:background .2s ease,border-color .2s ease}
-.copy-btn:hover{background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.6)}
-.contact-note{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--dim)}
+.qr-panel{display:flex;flex-direction:column;align-items:center;gap:15px;padding:8px 0 4px;text-align:center}
+.qr-frame{display:block;width:min(100%,208px);padding:9px;border-radius:16px;border:1px solid rgba(243,215,124,.65);background:#fffdf7;box-shadow:0 22px 46px -24px rgba(0,0,0,.9),0 0 0 4px rgba(212,175,55,.08);transition:transform .25s ease,box-shadow .25s ease}
+.qr-frame:hover{transform:translateY(-2px);box-shadow:0 28px 52px -24px rgba(0,0,0,.95),0 0 0 4px rgba(212,175,55,.16)}
+.qr-frame img{width:100%;height:auto;border-radius:8px}
+.qr-copy strong{display:block;font-size:20px;line-height:1.4;font-weight:750;color:var(--text)}
+.qr-copy p{margin-top:6px;color:var(--text-2);font-size:14px;line-height:1.8}
+.qr-tip{display:inline-block;margin-top:8px;color:var(--muted);font-size:12px;line-height:1.6}
+.contact-note{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.1);font-size:12.5px;line-height:1.7;color:var(--dim);text-align:center}
 
 /* ---------- 页脚 ---------- */
 .site-footer{padding:58px 0 30px;border-top:1px solid rgba(255,255,255,.06);background:rgba(4,6,9,.55)}
@@ -300,10 +304,6 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
 .footer-bottom .copy{white-space:nowrap}
 .footer-disc{max-width:760px}
 .footer-disc b{color:var(--muted);font-weight:600}
-
-/* ---------- Toast ---------- */
-.toast{position:fixed;left:50%;bottom:28px;z-index:100;max-width:calc(100vw - 32px);padding:12px 22px;border-radius:999px;border:1px solid rgba(212,175,55,.42);background:#131a25;color:var(--text);font-size:14px;line-height:1.5;text-align:center;box-shadow:0 22px 46px -14px rgba(0,0,0,.85);opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .3s ease,transform .3s ease}
-.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 入场动效 ---------- */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -563,12 +563,12 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
           <div class="feature-media">
             <figure class="shot">
               <div class="shot-frame">
-                <img src="docs/images/01-radar-board.png" alt="D.Z 捡漏雷达实时看板全貌" width="1600" height="1000" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+                <img src="docs/images/01-radar-board.png" alt="D.Z 捡漏雷达实时看板全貌" width="897" height="1024" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
                 <div class="shot-fallback">
                   <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L7 20"/></svg>
-                  <strong>宣传截图待补充</strong>
+                  <strong>图片加载失败</strong>
                   <code>docs/images/01-radar-board.png</code>
-                  <span>实时雷达看板全貌 · 待用户提供并脱敏</span>
+                  <span>请刷新页面重试</span>
                 </div>
               </div>
               <figcaption><span class="shot-file">01-radar-board.png</span><span class="shot-note">实时雷达看板全貌</span></figcaption>
@@ -590,12 +590,12 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
           <div class="feature-media">
             <figure class="shot">
               <div class="shot-frame">
-                <img src="docs/images/02-comp-match.png" alt="拍品卡片细节：标题清洗前后对照、海内外同款成交中位数与截标倒计时" width="1600" height="1000" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+                <img src="docs/images/02-comp-match.png" alt="拍品卡片细节：标题清洗前后对照、海内外同款成交中位数与截标倒计时" width="520" height="780" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
                 <div class="shot-fallback">
                   <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L7 20"/></svg>
-                  <strong>宣传截图待补充</strong>
+                  <strong>图片加载失败</strong>
                   <code>docs/images/02-comp-match.png</code>
-                  <span>标题清洗 + 成交对照 + 截标倒计时 · 待用户提供并脱敏</span>
+                  <span>请刷新页面重试</span>
                 </div>
               </div>
               <figcaption><span class="shot-file">02-comp-match.png</span><span class="shot-note">拍品卡片：清洗前后对照 × 双市场成交中位数 × 截标倒计时</span></figcaption>
@@ -617,15 +617,15 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
           <div class="feature-media">
             <figure class="shot">
               <div class="shot-frame">
-                <img src="docs/images/03-push-alert.png" alt="Bark 系统弹窗或企业微信、飞书机器人推送卡片截图" width="1600" height="1000" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+                <img src="docs/images/03-push-alert.jpg" alt="Bark 系统弹窗或企业微信、飞书机器人推送卡片截图" width="1344" height="756" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
                 <div class="shot-fallback">
                   <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L7 20"/></svg>
-                  <strong>宣传截图待补充</strong>
-                  <code>docs/images/03-push-alert.png</code>
-                  <span>Bark / 机器人推送卡片 · 待用户提供并脱敏</span>
+                  <strong>图片加载失败</strong>
+                  <code>docs/images/03-push-alert.jpg</code>
+                  <span>请刷新页面重试</span>
                 </div>
               </div>
-              <figcaption><span class="shot-file">03-push-alert.png</span><span class="shot-note">Bark 系统弹窗 / 企业微信 / 飞书机器人推送卡片</span></figcaption>
+              <figcaption><span class="shot-file">03-push-alert.jpg</span><span class="shot-note">Bark 系统弹窗 / 企业微信 / 飞书机器人推送卡片</span></figcaption>
             </figure>
           </div>
         </article>
@@ -645,15 +645,15 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
           <div class="feature-media">
             <figure class="shot">
               <div class="shot-frame">
-                <img src="docs/images/04-card-lab.png" alt="D.Z 预评实验室居中度测量与 AI 核卡结果" width="1600" height="1000" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
+                <img src="docs/images/04-card-lab.jpg" alt="D.Z 预评实验室居中度测量与 AI 核卡结果" width="768" height="1024" loading="lazy" onerror="this.closest('.shot').classList.add('is-missing')">
                 <div class="shot-fallback">
                   <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L7 20"/></svg>
-                  <strong>宣传截图待补充</strong>
-                  <code>docs/images/04-card-lab.png</code>
-                  <span>居中度测量 + AI 核卡结果 · 待用户提供并脱敏</span>
+                  <strong>图片加载失败</strong>
+                  <code>docs/images/04-card-lab.jpg</code>
+                  <span>请刷新页面重试</span>
                 </div>
               </div>
-              <figcaption><span class="shot-file">04-card-lab.png</span><span class="shot-note">预评实验室：四边比例、预估档位与 AI 核卡结果</span></figcaption>
+              <figcaption><span class="shot-file">04-card-lab.jpg</span><span class="shot-note">预评实验室：四边比例、预估档位与 AI 核卡结果</span></figcaption>
             </figure>
           </div>
         </article>
@@ -666,51 +666,53 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
   <section class="section" id="plans" aria-labelledby="plansTitle">
     <div class="wrap">
       <div class="sec-head sec-head-center reveal">
-        <span class="eyebrow">SUBSCRIPTION</span>
+        <span class="eyebrow">EARLY BIRD · SUBSCRIPTION</span>
         <h2 id="plansTitle">按你的关注规模，选一档方案</h2>
-        <p>权益与线上套餐严格对齐：体验卡轻量起步，标准月卡覆盖主力球员，大户 / 代卖版支持更广的关注面与优先通道。</p>
+        <p>社媒冷启动测试期方案：限时免费领 7 天体验码，早鸟标准月卡覆盖主力球员，大户 / 代卖版支持更广的关注面与优先通道。</p>
       </div>
 
       <div class="plans">
         <article class="plan reveal">
           <span class="plan-code">TRIAL</span>
           <h3>体验卡</h3>
-          <p class="plan-desc">先体验核心监控，轻量起步。</p>
+          <p class="plan-desc">限时免费体验核心监控，轻量起步。</p>
           <div class="plan-price">
-            <span class="price-ph">{{PRICE_TRIAL}}</span>
-            <span class="price-note">定价待确认 · 以确认后的购买渠道为准</span>
+            <span class="price-kicker">限时免费领</span>
+            <div class="price-main"><span class="price-amount">7</span><span class="price-unit">天体验码</span></div>
+            <p class="price-alt">或 <strong>¥9.9</strong>，限量 <strong>20</strong> 名</p>
           </div>
           <ul class="plan-list">
             <li><b>5</b> 名关注球员</li>
             <li>实时监控</li>
             <li>每日 AI 预评额度</li>
           </ul>
-          <a class="btn btn-ghost plan-btn" href="#contact">获取激活码 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost plan-btn" href="#contact">扫码领取体验码 <span class="arr" aria-hidden="true">→</span></a>
         </article>
 
         <article class="plan plan-pro reveal">
           <span class="plan-code">PRO</span>
-          <h3>标准月卡</h3>
+          <h3>早鸟标准月卡 (Pro)</h3>
           <p class="plan-desc">稳定跟踪主力球员的高频选择。</p>
           <div class="plan-price">
-            <span class="price-ph">{{PRICE_PRO}}</span>
-            <span class="price-note">定价待确认 · 以确认后的购买渠道为准</span>
+            <div class="price-main"><span class="price-currency">¥</span><span class="price-amount">29</span><span class="price-unit">/月</span></div>
+            <p class="price-compare">原价 <s>¥39/月</s></p>
+            <p class="price-alt">季卡 <strong>¥79</strong></p>
           </div>
           <ul class="plan-list">
             <li><b>20</b> 名关注球员</li>
             <li>实时分阶段推送</li>
             <li>每日 <b>15</b> 次 AI 预评</li>
           </ul>
-          <a class="btn btn-gold plan-btn" href="#contact">获取激活码 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold plan-btn" href="#contact">扫码咨询订阅 <span class="arr" aria-hidden="true">→</span></a>
         </article>
 
         <article class="plan reveal">
           <span class="plan-code">VIP</span>
-          <h3>大户 / 代卖版</h3>
+          <h3>大户 / 代卖版 (VIP)</h3>
           <p class="plan-desc">广覆盖 + 自定义，为高频玩家与代卖团队准备。</p>
           <div class="plan-price">
-            <span class="price-ph">{{PRICE_VIP}}</span>
-            <span class="price-note">定价待确认 · 以确认后的购买渠道为准</span>
+            <div class="price-main"><span class="price-currency">¥</span><span class="price-amount">89</span><span class="price-unit">/月</span></div>
+            <p class="price-alt">季卡 <strong>¥239</strong></p>
           </div>
           <ul class="plan-list">
             <li><b>60</b> 名关注球员</li>
@@ -718,11 +720,11 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
             <li>优先通道</li>
             <li>每日 <b>50</b> 次 AI 预评</li>
           </ul>
-          <a class="btn btn-ghost plan-btn" href="#contact">获取激活码 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost plan-btn" href="#contact">扫码咨询订阅 <span class="arr" aria-hidden="true">→</span></a>
         </article>
       </div>
 
-      <p class="plans-note reveal">权益与线上套餐一致，具体时长、额度与开通方式以线上页面及客服确认为准。<br>购买咨询：微信 <span class="ph-inline">{{WECHAT_ID}}</span> ｜ 闲鱼店铺 <span class="ph-inline">{{XIANYU_URL}}</span> ｜ 面包多 <span class="ph-inline">{{MBALL_URL}}</span></p>
+      <p class="plans-note reveal">以上为社媒冷启动测试期限时方案，体验码限量 20 名；权益、时长与开通方式以官方客服确认为准。<br>领取体验码或咨询订阅：请扫描下方<a class="inline-link" href="#contact">微信二维码</a>添加客服。</p>
     </div>
   </section>
 
@@ -739,7 +741,7 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
         <li class="step reveal">
           <span class="step-num">01</span>
           <h3>激活码登录 / 续费</h3>
-          <p>获取激活码后，打开 <a class="inline-link" href="https://radar.dzcardlab.art/login" target="_blank" rel="noopener noreferrer">radar.dzcardlab.art/login</a>，选择「激活码开卡 / 续费」，按页面提示完成注册或续费。</p>
+          <p>扫描页面底部微信二维码领取体验码或咨询订阅；获取激活码后，打开 <a class="inline-link" href="https://radar.dzcardlab.art/login" target="_blank" rel="noopener noreferrer">radar.dzcardlab.art/login</a>，选择「激活码开卡 / 续费」，按页面提示完成注册或续费。</p>
         </li>
         <li class="step reveal">
           <span class="step-num">02</span>
@@ -792,7 +794,7 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
         </details>
         <details class="faq-item">
           <summary>如何购买、续费或更换方案？<span class="faq-ico" aria-hidden="true"></span></summary>
-          <div class="faq-body"><p>通过页面底部的微信、闲鱼店铺或面包多获取激活码，然后前往 <a class="inline-link" href="https://radar.dzcardlab.art/login" target="_blank" rel="noopener noreferrer">radar.dzcardlab.art/login</a> 完成注册或续费。三档方案的区别见<a class="inline-link" href="#plans">订阅方案</a>。</p></div>
+          <div class="faq-body"><p>请扫描页面底部<a class="inline-link" href="#contact">微信二维码</a>添加客服，领取限时 7 天体验码或咨询早鸟月卡 / 季卡与大户 / 代卖版订阅。获取激活码后，前往 <a class="inline-link" href="https://radar.dzcardlab.art/login" target="_blank" rel="noopener noreferrer">radar.dzcardlab.art/login</a> 完成注册或续费。三档方案的区别见<a class="inline-link" href="#plans">订阅方案</a>。</p></div>
         </details>
       </div>
     </div>
@@ -805,7 +807,7 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
         <div class="cta-copy">
           <span class="eyebrow">GET STARTED</span>
           <h2 id="contactTitle">准备好，把下一张真漏收入囊中？</h2>
-          <p>先进入雷达体验实时监控与截标提醒，或打开预评实验室，给手里的卡做一次居中度测量。</p>
+          <p>扫描右侧二维码添加微信，领取限时 7 天体验码、咨询订阅方案；也可以先进入双站，体验实时监控、截标提醒与居中度测量。</p>
           <div class="cta-btns">
             <a class="btn btn-gold btn-hero" href="https://radar.dzcardlab.art" target="_blank" rel="noopener noreferrer">
               <span>进入捡漏雷达 <span class="arr" aria-hidden="true">→</span></span>
@@ -821,24 +823,19 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
         <div class="contact-card">
           <div class="contact-title">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2.2 1.6.9-4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-            获取激活码 · 联系客服
+            领取体验码 · 咨询订阅
           </div>
-          <ul class="contact-list">
-            <li>
-              <span class="contact-label">微信</span>
-              <span class="contact-val"><span class="ph">{{WECHAT_ID}}</span></span>
-              <button class="copy-btn" type="button" data-copy="{{WECHAT_ID}}" data-label="微信号">复制</button>
-            </li>
-            <li>
-              <span class="contact-label">闲鱼店铺</span>
-              <span class="contact-val"><a class="ph-link" href="{{XIANYU_URL}}" target="_blank" rel="noopener noreferrer">{{XIANYU_URL}}</a></span>
-            </li>
-            <li>
-              <span class="contact-label">面包多</span>
-              <span class="contact-val"><a class="ph-link" href="{{MBALL_URL}}" target="_blank" rel="noopener noreferrer">{{MBALL_URL}}</a></span>
-            </li>
-          </ul>
-          <p class="contact-note">购买前请先确认需要的方案；激活码请在雷达登录页输入，请勿向任何人转发你的激活码与推送凭据。</p>
+          <div class="qr-panel">
+            <a class="qr-frame" href="docs/images/wechat-qr.jpg" target="_blank" rel="noopener noreferrer" aria-label="打开微信二维码原图">
+              <img src="docs/images/wechat-qr.jpg" alt="微信二维码：扫码添加微信，领取体验码与咨询订阅" width="797" height="1024" loading="lazy">
+            </a>
+            <div class="qr-copy">
+              <strong>扫码添加微信</strong>
+              <p>领取限时 7 天体验码，咨询早鸟月卡 / 季卡与大户 / 代卖版订阅。</p>
+              <span class="qr-tip">微信扫一扫 · 点击二维码可查看原图</span>
+            </div>
+          </div>
+          <p class="contact-note">统一通过微信二维码联系，暂未开放其他购买链接。激活码请在雷达登录页输入，请勿向任何人转发你的激活码与推送凭据。</p>
         </div>
       </div>
     </div>
@@ -893,8 +890,6 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (function(){
   var doc = document.documentElement;
@@ -928,50 +923,6 @@ table.compare{width:100%;border-collapse:collapse;text-align:left}
     img.addEventListener('error', function(){ markMissing(img); });
     if (img.complete && img.naturalWidth === 0) { markMissing(img); }
     if (img.complete && img.naturalWidth > 0) { img.style.opacity = '1'; }
-  });
-
-  // Toast
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
-  function showToast(msg){
-    if (!toastEl) { return; }
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
-  }
-
-  // 占位链接拦截：填充真实联系方式前不让访客跳到 404
-  document.addEventListener('click', function(ev){
-    var target = ev.target;
-    var link = target && target.closest ? target.closest('a[href]') : null;
-    if (!link) { return; }
-    var href = link.getAttribute('href') || '';
-    if (href.indexOf('{{') !== -1) {
-      ev.preventDefault();
-      showToast('该购买 / 联系入口即将公布，敬请期待');
-    }
-  });
-
-  // 微信号一键复制（未填充占位符时给出提示）
-  document.querySelectorAll('[data-copy]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var val = btn.getAttribute('data-copy') || '';
-      var label = btn.getAttribute('data-label') || '内容';
-      if (!val || val.indexOf('{{') !== -1) {
-        showToast(label + '即将公布，敬请期待');
-        return;
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(function(){
-          showToast('已复制' + label + '：' + val);
-        }, function(){
-          showToast('复制失败，请手动选择复制');
-        });
-      } else {
-        showToast('当前浏览器不支持自动复制，请手动复制');
-      }
-    });
   });
 
   // FAQ 手风琴：一次只展开一项
